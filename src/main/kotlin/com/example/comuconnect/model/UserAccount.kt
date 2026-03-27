@@ -8,7 +8,7 @@ import jakarta.persistence.Id
 @Entity(name = "UserAccount")
 data class UserAccount (
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id : Long = 0L,
     val name : String = "",
     val nickname : String = "",

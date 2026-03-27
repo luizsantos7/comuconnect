@@ -9,7 +9,5 @@ interface UserAccountRepository : JpaRepository<UserAccount, Long>{
 
     fun existsByEmail(email: String): Boolean
 
-    fun findByPhoneNumber(phoneNumber: String): UserAccount?
-
     fun findByEmailAndPassword(email: String, password: String): UserAccount?
 }

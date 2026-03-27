@@ -3,8 +3,10 @@ package com.example.comuconnect.dto.mapper
 import com.example.comuconnect.dto.request.UserAccountRequest
 import com.example.comuconnect.dto.response.UserAccountResponse
 import com.example.comuconnect.model.UserAccount
+import kotlin.uuid.ExperimentalUuidApi
 
 
+@OptIn(ExperimentalUuidApi::class)
 fun UserAccountRequest.toUserAccount(): UserAccount {
     return UserAccount(
         name = this.name,
@@ -15,6 +17,7 @@ fun UserAccountRequest.toUserAccount(): UserAccount {
     )
 }
 
+@OptIn(ExperimentalUuidApi::class)
 fun UserAccount.toUserAccountResponse(): UserAccountResponse {
     return UserAccountResponse(
         id = this.id,
