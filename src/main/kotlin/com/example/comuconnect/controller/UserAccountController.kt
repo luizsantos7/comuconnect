@@ -41,13 +41,17 @@ class UserAccountController(
 
     @PutMapping
     fun updateUser(@RequestBody userRequest: UserAccountRequest): ResponseEntity<UserAccountResponse> {
-        val updatedUser = userAccountService.updateUser(userRequest)
+        val updatedUser =
+            userAccountService.updateUser(
+                email = userRequest.email,
+                user = userRequest,
+            )
         return ResponseEntity.ok(updatedUser)
     }
 
     @DeleteMapping
     fun deleteUser(@RequestBody userRequest: UserAccountRequest): ResponseEntity<Void> {
-        userAccountService.delete(userRequest)
+        userAccountService.delete(userRequest.email)
         return ResponseEntity.noContent().build()
     }
 }

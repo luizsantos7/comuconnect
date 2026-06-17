@@ -9,42 +9,61 @@ import com.example.comuconnect.repository.UserAccountRepository
 import org.springframework.stereotype.Service
 
 @Service
-class UserAccountService(val repository: UserAccountRepository) {
+class UserAccountService(private val repository: UserAccountRepository) {
 
     fun findByEmail(email: String): UserAccount? {
         return repository.findByEmail(email)
     }
 
     fun createUser(user: UserAccountRequest): UserAccountResponse {
-
-        if (repository.existsByEmail(user.email)) {
-            throw IllegalStateException("Email ja cadastrado!")
-        }
-        when {
-            user.email.isBlank() -> throw IllegalArgumentException("O email não pode estar em branco")
-            user.password.isBlank() -> throw IllegalArgumentException("A senha esta em branco")
-        }
+        validateNewUser(user)
         val userAcc = user.toUserAccount()
-        repository.save(userAcc)
-        val userResponse = userAcc.toUserAccountResponse()
-
-        return userResponse
+        return repository.save(userAcc).toUserAccountResponse()
     }
 
-    fun updateUser(user: UserAccountRequest): UserAccountResponse {
-        if (repository.existsByEmail(user.email)) {
-            val userAcc = user.toUserAccount()
-            repository.save(userAcc)
-            val userResponse = userAcc.toUserAccountResponse()
-            return userResponse
-        }
-        throw IllegalStateException("Email não encontrado!")
+    fun updateUser(email: String, user: UserAccountRequest): UserAccountResponse {
+        val existingUser = repository.findByEmail(email)
+            ?: throw IllegalStateException("Email não encontrado!")
+
+        validateUpdateUser(user, email)
+
+        val updatedUser = existingUser.copy(
+            email = user.email,
+            password = user.password,
+            name = user.name,
+            id = existingUser.id,
+            nickname = user.nickname,
+            phoneNumber = user.phoneNumber,
+            active = existingUser.active,
+        )
+
+        return repository.save(updatedUser).toUserAccountResponse()
     }
-    
-    fun delete(user: UserAccountRequest){
-        if (repository.existsByEmail(user.email)) {
-            repository.delete(user.toUserAccount())
-        }
-        throw IllegalStateException("Email não encontrado!")
+
+    fun delete(email: String) {
+        val user = repository.findByEmail(email)
+            ?: throw IllegalStateException("Email não encontrado!")
+        repository.delete(user)
     }
+
+    private fun validateNewUser(user: UserAccountRequest) {
+        require(user.email.isNotBlank()) { "O email não pode estar em branco" }
+        require(user.password.isNotBlank()) { "A senha não pode estar em branco" }
+
+        if (accountExists(user.email)) {
+            throw IllegalStateException("Email já cadastrado!")
+        }
+    }
+
+    private fun validateUpdateUser(user: UserAccountRequest, currentEmail: String) {
+        require(user.email.isNotBlank()) { "O email não pode estar em branco" }
+        require(user.password.isNotBlank()) { "A senha não pode estar em branco" }
+
+        if (user.email != currentEmail && accountExists(user.email)) {
+            throw IllegalStateException("Email já cadastrado!")
+        }
+    }
+
+    private fun accountExists(email: String): Boolean =
+        repository.existsByEmail(email)
 }

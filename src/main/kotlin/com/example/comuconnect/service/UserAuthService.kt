@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service
 class UserAuthService(val repository: UserAccountRepository) {
     fun authenticateUser(email : String, password : String) : UserAccountResponse{
         val userFound = repository.findByEmailAndPassword(email,password)
-
         when{
             userFound == null -> throw IllegalArgumentException("Usuario não encontrado!")
             else -> return userFound.toUserAccountResponse()
