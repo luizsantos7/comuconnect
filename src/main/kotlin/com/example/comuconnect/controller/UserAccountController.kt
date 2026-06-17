@@ -1,9 +1,8 @@
 package com.example.comuconnect.controller
 
 import com.example.comuconnect.dto.mapper.toUserAccountResponse
-import com.example.comuconnect.dto.request.UserAccountRequest
-import com.example.comuconnect.dto.response.UserAccountResponse
-import com.example.comuconnect.repository.UserAccountRepository
+import com.example.comuconnect.dto.useraccount.UserAccountRequest
+import com.example.comuconnect.dto.useraccount.UserAccountResponse
 import com.example.comuconnect.service.UserAccountService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity

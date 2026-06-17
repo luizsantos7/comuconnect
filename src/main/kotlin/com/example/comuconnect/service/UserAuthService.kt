@@ -1,6 +1,6 @@
 package com.example.comuconnect.service
 import com.example.comuconnect.dto.mapper.toUserAccountResponse
-import com.example.comuconnect.dto.response.UserAccountResponse
+import com.example.comuconnect.dto.useraccount.UserAccountResponse
 import com.example.comuconnect.repository.UserAccountRepository
 import org.springframework.stereotype.Service
 

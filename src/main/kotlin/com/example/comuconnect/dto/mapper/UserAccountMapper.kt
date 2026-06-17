@@ -1,7 +1,7 @@
 package com.example.comuconnect.dto.mapper
 
-import com.example.comuconnect.dto.request.UserAccountRequest
-import com.example.comuconnect.dto.response.UserAccountResponse
+import com.example.comuconnect.dto.useraccount.UserAccountRequest
+import com.example.comuconnect.dto.useraccount.UserAccountResponse
 import com.example.comuconnect.model.UserAccount
 import kotlin.uuid.ExperimentalUuidApi
 

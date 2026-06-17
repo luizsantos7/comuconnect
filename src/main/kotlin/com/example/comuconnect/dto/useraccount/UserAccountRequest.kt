@@ -1,4 +1,4 @@
-package com.example.comuconnect.dto.request
+package com.example.comuconnect.dto.useraccount
 
 data class UserAccountRequest(
     val name: String = "",

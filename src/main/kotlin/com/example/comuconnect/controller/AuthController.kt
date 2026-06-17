@@ -1,8 +1,7 @@
 package com.example.comuconnect.controller
 
-import com.example.comuconnect.dto.request.UserLoginRequest
-import com.example.comuconnect.dto.response.UserAccountResponse
-import com.example.comuconnect.model.UserAccount
+import com.example.comuconnect.dto.userlogin.UserLoginRequest
+import com.example.comuconnect.dto.useraccount.UserAccountResponse
 import com.example.comuconnect.service.UserAuthService
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestBody

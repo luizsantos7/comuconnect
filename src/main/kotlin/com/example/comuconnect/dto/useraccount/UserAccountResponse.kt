@@ -1,4 +1,4 @@
-package com.example.comuconnect.dto.response
+package com.example.comuconnect.dto.useraccount
 
 data class UserAccountResponse(
     val id: Long = 0L,
