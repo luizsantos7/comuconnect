@@ -20,6 +20,14 @@ class UserAccountService(private val repository: UserAccountRepository) {
             ?: throw ResourceNotFoundException("Usuário com email '$email' não encontrado")
     }
 
+    fun authenticateUser(email : String, password : String) : UserAccountResponse{
+        val userFound = repository.findByEmailAndPassword(email,password)
+        when{
+            userFound == null -> throw IllegalArgumentException("Usuario não encontrado!")
+            else -> return userFound.toUserAccountResponse()
+        }
+    }
+
     fun createUser(user: UserAccountRequest): UserAccountResponse {
         validateNewUser(user)
         val userAcc = user.toUserAccount()

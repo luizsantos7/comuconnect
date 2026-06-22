@@ -25,5 +25,6 @@ fun UserAccount.toUserAccountResponse(): UserAccountResponse {
         nickname = this.nickname,
         email = this.email,
         phoneNumber = this.phoneNumber,
+        posts = this.posts,
     )
 }

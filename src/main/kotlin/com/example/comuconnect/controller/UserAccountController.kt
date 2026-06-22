@@ -3,6 +3,7 @@ package com.example.comuconnect.controller
 import com.example.comuconnect.dto.mapper.toUserAccountResponse
 import com.example.comuconnect.dto.useraccount.UserAccountRequest
 import com.example.comuconnect.dto.useraccount.UserAccountResponse
+import com.example.comuconnect.dto.userlogin.UserLoginRequest
 import com.example.comuconnect.service.UserAccountService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -25,11 +26,13 @@ class UserAccountController(
     @GetMapping("/{email}")
     fun findByEmail(@PathVariable email: String): ResponseEntity<UserAccountResponse> {
         val user = userAccountService.findByEmail(email)
-        return if (user != null) {
-            ResponseEntity.ok(user.toUserAccountResponse())
-        } else {
-            ResponseEntity.notFound().build()
-        }
+        return ResponseEntity.ok(user.toUserAccountResponse())
+    }
+
+    @GetMapping("/login")
+    fun loginUser(@RequestBody user: UserLoginRequest) : UserAccountResponse {
+        val userFound = userAccountService.authenticateUser(user.email, user.password)
+        return userFound
     }
 
     @PostMapping
