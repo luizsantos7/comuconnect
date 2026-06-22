@@ -1,5 +1,6 @@
 package com.example.comuconnect.dto.mapper
 
+import com.example.comuconnect.dto.post.PostRequest
 import com.example.comuconnect.dto.post.PostResponse
 import com.example.comuconnect.model.PostModel
 import kotlin.uuid.ExperimentalUuidApi
@@ -17,7 +18,7 @@ fun PostModel.toPostResponse(): PostResponse {
         commentsCount = this.commentsCount,
         likes = this.likes,
         userOwnerName = this.userOwner.name,
-        userOwnerNickname = this.userOwner.nickname
+        userOwnerNickname = this.userOwner.nickname,
+        comments = this.comments.map { it.toCommentResponse()}
     )
 }
-

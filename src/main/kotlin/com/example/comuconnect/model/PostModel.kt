@@ -10,28 +10,18 @@ data class PostModel(
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long = 0L,
 
-    @Column(nullable = false)
     val title: String = "",
-
-    @Column(columnDefinition = "TEXT")
     val body: String = "",
-
-    @Column(columnDefinition = "TEXT")
     val content: String = "",
-
-    @Column(nullable = false)
     val createdDate: String = "",
-
-    @Column(nullable = false)
     val isModified: Boolean = false,
-
-    @Column(nullable = false)
     val commentsCount: Long = 0L,
-
-    @Column(nullable = false)
     val likes: Long = 0L,
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_owner_id", nullable = false)
-    val userOwner: UserAccount
+    val userOwner: UserAccount = UserAccount(),
+
+    @OneToMany(mappedBy = "fatherPost", cascade = [CascadeType.ALL])
+    val comments: List<CommentModel> = emptyList()
 )
